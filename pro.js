@@ -163,25 +163,38 @@ const VISTAS_RAPIDAS = {
 };
 const filtroVistaRapida = c => VISTAS_RAPIDAS[VISTA_RAPIDA](c);
 
-// ---- Exportar la bandeja filtrada a CSV (si el visor permite descargas) ----
+// ---- Exportar la bandeja filtrada a CSV ----
+// En la web se descarga como en cualquier página; dentro de Claude, solo si el visor permite descargas.
+const DESCARGA_WEB = {
+  save({ filename, data }) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(data); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+};
 let DESCARGAS = null;
 (async () => {
-  if (!window.claude || typeof window.claude.use !== 'function') return;
-  try { DESCARGAS = await window.claude.use('downloads'); } catch (e) { DESCARGAS = null; }
+  if (!window.claude || typeof window.claude.use !== 'function') DESCARGAS = DESCARGA_WEB;
+  else try { DESCARGAS = await window.claude.use('downloads'); } catch (e) { DESCARGAS = null; }
   const b = document.getElementById('btn-exportar');
   if (b) b.hidden = !DESCARGAS;
 })();
-async function exportarCSV() {
-  if (!DESCARGAS) return;
-  const filas = LISTA_BANDEJA.map(id => CASOS.find(c => c.id === id)).filter(Boolean);
+// Excel separa las columnas según la región del computador: punto y coma en español y portugués, coma en inglés
+function textoCSV(filas) {
+  const sep = IDIOMA === 'en' ? ',' : ';';
   const campo = v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`;
   const encabezado = ['radicado', 'titular', 'analista', 'comercio', 'ciudad', 'canal', 'monto_cop', 'radicado_el', 'estado', 'proximo_plazo', 'dias_habiles', 'evidencia', 'prioridad'];
   const lineas = filas.map(c => [c.radicado, c.titular, c.analista, c.comercio, c.ciudad, c.canal, c.monto, c.fechaRadicacion, c.est.texto,
-    c.proximo ? c.proximo.nombre : '', c.proximo && c.proximo.dias !== null ? c.proximo.dias : '', c.evid.puntaje, c.prioridad].map(campo).join(','));
-  const csv = '\ufeff' + [encabezado.join(','), ...lineas].join('\r\n');
+    c.proximo ? c.proximo.nombre : '', c.proximo && c.proximo.dias !== null ? c.proximo.dias : '', c.evid.puntaje, c.prioridad].map(campo).join(sep));
+  return '\ufeff' + [encabezado.join(sep), ...lineas].join('\r\n');
+}
+async function exportarCSV() {
+  if (!DESCARGAS) return;
+  const filas = LISTA_BANDEJA.map(id => CASOS.find(c => c.id === id)).filter(Boolean);
   try {
-    await DESCARGAS.save({ filename: `bandeja-cotejo-${FECHA}.csv`, data: new Blob([csv], { type: 'text/csv;charset=utf-8' }) });
-    mostrarAviso(`Exportados ${filas.length} casos (datos ficticios).`);
+    await DESCARGAS.save({ filename: `bandeja-cotejo-${FECHA}.csv`, data: new Blob([textoCSV(filas)], { type: 'text/csv;charset=utf-8' }) });
+    mostrarAviso(filas.length === 1 ? 'Exportado 1 caso (datos ficticios).' : `Exportados ${filas.length} casos (datos ficticios).`);
   } catch (e) {
     mostrarAviso('No se descargó el archivo.');
   }

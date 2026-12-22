@@ -98,7 +98,9 @@ const PASOS_RECORRIDO = [
   { sel: '#det-cotejo-bloque', titulo: 'El cotejo', texto: 'Lo que se recibió al aprobar el crédito contra lo que trae el titular. Cada discrepancia suma al puntaje de evidencia, y cada regla dice por qué sumó.', antes: () => { abrirCasoRecorrido(); activarPestana('cotejo'); } },
   { sel: '#det-decision', titulo: 'Decide una persona', texto: 'La mesa recomienda y el analista aprueba. No existe el botón «rechazar»: la ley dice que solo un juez puede declarar que no hubo suplantación (art. 10).', antes: () => { abrirCasoRecorrido(); activarPestana('resumen'); } },
   { sel: '#svg-red', titulo: 'Fraude organizado', texto: 'Nueve reclamos comparten dos dispositivos y tres direcciones; siete salieron del mismo asesor. Eso ya no es un caso suelto: es una investigación interna (art. 5 num. 10).', antes: () => { cerrarDetalle(); location.hash = 'red'; } },
-  { sel: '#btn-paleta', titulo: 'Pregúntale a la mesa', texto: 'Con Ctrl+K buscas casos, saltas entre vistas o le preguntas a la IA. La IA consulta el calendario de la mesa para las fechas: nunca las inventa.', antes: () => { cerrarDetalle(); location.hash = 'resumen'; } }
+  { sel: '#btn-paleta', get titulo() { return IA ? 'Pregúntale a la mesa' : 'Busca con Ctrl+K'; },
+    get texto() { return IA ? 'Con Ctrl+K buscas casos, saltas entre vistas o le preguntas a la IA. La IA consulta el calendario de la mesa para las fechas: nunca las inventa.' : 'Escribe un nombre o un radicado para abrir el caso, o el nombre de una vista para ir a ella.'; },
+    antes: () => { cerrarDetalle(); location.hash = 'resumen'; } }
 ];
 let PASO_ACTUAL = -1;
 // Cada paso deja la vista, el caso y la pestaña como deben estar, también al ir hacia atrás

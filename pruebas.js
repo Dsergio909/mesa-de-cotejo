@@ -492,6 +492,38 @@ prueba('A10 montos pequeños y porcentajes enteros también cambian de formato',
   igual(en, ['COP 0', 'COP 850', '100%', '{eA} ({nA} días)']); igual(pt, '100%');
 });
 
+seccion('Fuera de Claude (la demo pública)');
+prueba('buscar sin tildes ni mayúsculas: «angela» encuentra «Ángela» en la barra', () => {
+  js(`globalThis.FECHA = '${HOY}'; globalThis.CASOS = casosEn('${HOY}')`);
+  const casos = q => js(`resultadosPaleta(${JSON.stringify(q)}).filter(r => r.tipo === 'caso').map(r => r.texto)`);
+  cierto(casos('angela').some(t => t.startsWith('Ángela')), 'no la encontró sin tilde');
+  igual(casos('ANGELA'), casos('Ángela'), 'con y sin tilde');
+  igual(js(`resultadosPaleta('auditoria').map(r => r.texto)`), ['Ver cumplimiento y auditoría'], 'vistas sin tilde');
+  js(`IDIOMA = 'pt'`); const pt = js(`resultadosPaleta('calendario').map(r => r.texto)`); js(`IDIOMA = 'es'`);
+  igual(pt, ['Ver el calendario legal'], 'vistas en portugués');
+});
+prueba('sin Claude, ni la barra ni el recorrido ofrecen preguntarle a la IA', () => {
+  for (const archivo of ['index.html', 'abrir_local.html']) {
+    const html = fs.readFileSync(path.join(__dirname, archivo), 'utf8');
+    cierto(!/Buscar o preguntar|pregunta a la IA/.test(html), `${archivo} todavía invita a preguntar`);
+  }
+  igual(js(`['', 'hola', 'angela'].flatMap(q => resultadosPaleta(q)).filter(r => r.tipo === 'ia').length`), 0, 'opciones de IA');
+  const paso = js(`(p => p.titulo + ' ' + p.texto)(PASOS_RECORRIDO[PASOS_RECORRIDO.length - 1])`);
+  cierto(!/\bIA\b|Pregúntale/.test(paso), `el recorrido dice: ${paso}`);
+});
+prueba('en la web se puede descargar, y el CSV va con punto y coma en español y portugués y con coma en inglés', () => {
+  igual(js('DESCARGAS === DESCARGA_WEB'), true, 'descarga de la web');
+  const encabezado = id => { js(`IDIOMA = '${id}'`); const l = js(`textoCSV(casosEn('${HOY}').slice(0, 2))`).split('\r\n'); js(`IDIOMA = 'es'`); return l; };
+  const es = encabezado('es'), en = encabezado('en');
+  igual([es.length, es[0].split(';').length, es[1].split('";"').length > 5], [3, 13, true], 'español');
+  igual(en[0].split(',').length, 13, 'inglés'); igual(encabezado('pt')[0], es[0], 'portugués');
+});
+prueba('index.html y abrir_local.html muestran la misma página', () => {
+  const cuerpo = archivo => { const h = fs.readFileSync(path.join(__dirname, archivo), 'utf8').replace(/\r\n/g, '\n').replace(/\?v=\d+/g, '');
+    return h.slice(h.indexOf('<link rel="stylesheet"')).replace(/\s*<\/body>\s*<\/html>\s*$/, '').trim(); };
+  cierto(cuerpo('index.html') === cuerpo('abrir_local.html'), 'cambió uno y no el otro');
+});
+
 (async () => {
   let fallas = 0, total = 0;
   for (const t of cola) {

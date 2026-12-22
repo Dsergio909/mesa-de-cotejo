@@ -11,8 +11,19 @@ let CONTROL_IA = null;    // AbortController de la llamada en curso
   if (!IA) return;
   try { const l = await IA.limits(); IA_HERRAMIENTAS = !!(l && l.tools); } catch (e) { IA_HERRAMIENTAS = false; }
   document.body.classList.add('con-ia');
+  anunciarIA();
   if (window.refrescarDetalle) window.refrescarDetalle();
 })();
+
+// La página describe la barra sin IA; dentro de Claude, la barra también invita a preguntar.
+// Puede correr antes de que cargue vistas.js, por eso no usa «$».
+function anunciarIA() {
+  const el = id => document.getElementById(id);
+  document.querySelector('.buscador-texto').textContent = 'Buscar o preguntar';
+  el('atajo-buscar').textContent = 'Buscar o preguntar';
+  el('paleta').setAttribute('aria-label', 'Buscar o preguntar');
+  el('paleta-entrada').placeholder = 'Busca un caso, salta a una vista o pregunta a la IA';
+}
 
 // ---- Texto seguro con un markdown mínimo y radicados que abren el caso ----
 const escapar = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
