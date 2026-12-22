@@ -17,7 +17,7 @@ Prototipo de portafolio (datos ficticios). Una mesa de operación para que una e
 4. **Decisión humana**: la herramienta recomienda, la persona aprueba. No existe el botón «rechazar», porque la ley no lo permite.
 5. **Borrador de respuesta** al cliente, con fechas y artículos, para revisar antes de enviar.
 6. **Asistente con IA** (solo al abrir la demo en Claude): explica un caso o responde preguntas de la mesa. La IA **no calcula fechas**: llama a las funciones del calendario como herramientas, y cada consulta queda visible («Calendario: 15 días hábiles desde 1 dic = 23 dic»).
-7. **Buscar o preguntar (Ctrl+K)**: busca casos, salta entre vistas o le pregunta a la IA.
+7. **Buscar (Ctrl+K)**: busca casos, con o sin tildes, y salta entre vistas. Dentro de Claude también le pregunta a la IA.
 8. **Prioridad**: la bandeja ordena por urgencia del plazo (hasta 60), monto (hasta 25) y evidencia (hasta 15); un incumplimiento va primero.
 9. **Cumplimiento y auditoría**: porcentaje de plazos cumplidos a tiempo, tiempos medios y el registro de cada acción con fecha y responsable, como lo pediría la SIC o la Superintendencia Financiera, según quién vigile a la entidad.
 10. **Radicar un reclamo**: crea un caso nuevo y el reloj legal arranca en vivo.
@@ -28,16 +28,6 @@ Prototipo de portafolio (datos ficticios). Una mesa de operación para que una e
 - **Las fechas legales las calcula código determinista, nunca una IA.** La IA sirve para resumir el reclamo y redactar el borrador; una persona aprueba cada decisión.
 - **El sistema solo ofrece salidas legales.** Recomendar «rechazar» expondría a la entidad a una sanción.
 - **Todo es explicable.** El puntaje muestra cada regla y su peso, para que un analista o un auditor entiendan por qué.
-
-## Cómo explicarlo en 2 minutos
-1. «La Ley 2573 rige desde el 19 de noviembre de 2026. Desde ese día, si una entidad de crédito no responde un reclamo de suplantación en 15 días hábiles, el reclamo se entiende resuelto a favor del titular y la entidad se expone a sanción.»
-2. «Hice una mesa de operación que calcula esos plazos con los festivos de Colombia y muestra qué casos están por vencer.» (Mostrar Resumen y la regla de días.)
-3. «Para cada caso compara lo que recibimos al aprobar el crédito con lo que trae el cliente, y da un puntaje con reglas que se pueden explicar.» (Abrir un caso.)
-4. «Además une casos que comparten dispositivo o asesor. Aquí aparecen 9 casos unidos por dos dispositivos y 7 del mismo asesor: eso es una investigación interna, no 9 reclamos sueltos.» (Red de fraude.)
-5. «La herramienta recomienda y la persona decide. No hay botón de rechazar, porque la ley dice que eso solo lo decide un juez.»
-6. «Y la IA está, pero en su sitio: si le pregunto qué atender hoy, consulta la bandeja y el calendario como herramientas. Nunca inventa una fecha legal.» (Ctrl+K y preguntar «¿Qué debo atender primero hoy?».)
-
-Si hay poco tiempo: botón **Recorrido guiado** (8 pasos, menos de 2 minutos).
 
 ## Fuentes
 - Ley Estatutaria 2573 de 2026, Diario Oficial n.º 53.496 del 20-may-2026.
@@ -62,11 +52,11 @@ Página estática sin compilación: cada archivo se carga en este orden y expone
 | `datos.js` | Casos ficticios, reglas de evidencia, estado legal derivado de la fecha, redes (union-find). Sin DOM. | calendario |
 | `idiomas.js`, `idioma-en.js`, `idioma-pt.js` | Capa de traducción por plantillas sobre el DOM. | datos (nombres y comercios) |
 | `extras.js` | Recorrido guiado, reproducir el mes, radicar, cumplimiento y cadena SHA-256. | datos, vistas |
-| `asistente.js` | IA con la capacidad `sample` y la barra Buscar o preguntar. | datos, calendario |
+| `asistente.js` | IA con la capacidad `sample` y la barra de búsqueda (Ctrl+K). | datos, calendario |
 | `vistas.js` | Estado de la página (fecha, decisiones), resumen, bandeja, red, calendario. | todo lo anterior |
 | `detalle.js` | Panel del caso, pestañas, decisiones, borradores, foco. | vistas |
 | `pro.js` | Orden de la bandeja, tema, atajos, tendencias, vistas rápidas, CSV. | vistas, detalle |
 | `integraciones.js` | Eventos de integración, bitácora de solo agregar, contención de redes, impacto, expediente. | vistas, extras |
-| `pruebas.js`, `casos_reales.js` | 72 pruebas y 37 escenarios de la mesa con fechas reales del calendario, comprobados contra un oráculo de festivos independiente: `node pruebas.js` y `node casos_reales.js`. Resultado de la auditoría en `AUDITORIA.md`. | calendario, datos, idiomas, extras, integraciones |
+| `pruebas.js`, `casos_reales.js` | 76 pruebas y 37 escenarios de la mesa con fechas reales del calendario, comprobados contra un oráculo de festivos independiente: `node pruebas.js` y `node casos_reales.js`. Resultado de la auditoría en `AUDITORIA.md`. | calendario, datos, idiomas, extras, integraciones |
 
 El estado legal nunca se guarda: se deriva de la fecha simulada y de las decisiones del analista, así que mover la fecha recalcula todo y las pruebas pueden comprobarlo.
