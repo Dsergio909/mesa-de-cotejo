@@ -499,6 +499,7 @@ prueba('buscar sin tildes ni mayúsculas: «angela» encuentra «Ángela» en la
   cierto(casos('angela').some(t => t.startsWith('Ángela')), 'no la encontró sin tilde');
   igual(casos('ANGELA'), casos('Ángela'), 'con y sin tilde');
   igual(js(`resultadosPaleta('auditoria').map(r => r.texto)`), ['Ver cumplimiento y auditoría'], 'vistas sin tilde');
+  igual(js(`resultadosPaleta('como funciona').map(r => r.texto)`), ['Ver cómo funciona'], 'vista Cómo funciona');
   js(`IDIOMA = 'pt'`); const pt = js(`resultadosPaleta('calendario').map(r => r.texto)`); js(`IDIOMA = 'es'`);
   igual(pt, ['Ver el calendario legal'], 'vistas en portugués');
 });

@@ -191,6 +191,7 @@ const ACCIONES = [
   { texto: 'Ver la red de fraude', hacer: () => { location.hash = 'red'; } },
   { texto: 'Ver cumplimiento y auditoría', hacer: () => { location.hash = 'cumplimiento'; } },
   { texto: 'Ver el calendario legal', hacer: () => { location.hash = 'calendario'; } },
+  { texto: 'Ver cómo funciona', hacer: () => { location.hash = 'metodo'; } },
   { texto: 'Radicar un reclamo nuevo', hacer: () => abrirRadicar() },
   { texto: 'Avanzar un día hábil', hacer: () => cambiarFecha(sumarHabiles(FECHA, 1)) },
   { texto: 'Reproducir el primer mes de la ley', hacer: () => reproducirMes() },
