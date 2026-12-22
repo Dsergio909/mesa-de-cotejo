@@ -1,7 +1,7 @@
 # Auditoría «95 %» (3-nov-2026, ronda 39)
 
 ## Cómo se mide
-- **Pruebas automáticas:** `node pruebas.js` (72) y `node casos_reales.js` (37). Los casos reales se comparan contra un **oráculo independiente**, que tiene los festivos oficiales escritos a mano y su propio contador de días hábiles, sin usar el código de la app.
+- **Pruebas automáticas:** `node pruebas.js` (72 el día de esta auditoría; el número de hoy está en el README) y `node casos_reales.js` (37). Los casos reales se comparan contra un **oráculo independiente**, que tiene los festivos oficiales escritos a mano y su propio contador de días hábiles, sin usar el código de la app.
 - **Hallazgos:** salen de dos auditorías independientes y de la revisión de Claude.
   - Un agente de Claude cazó fallos con pruebas ejecutables: 31 pruebas con veredicto y más de 7.000 recorridos aleatorios.
   - Gemini hizo la revisión legal como abogado y como jefe de operaciones, con el texto oficial de las leyes.
