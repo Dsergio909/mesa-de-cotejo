@@ -517,7 +517,9 @@ prueba('en la web se puede descargar, y el CSV va con punto y coma en español y
   const encabezado = id => { js(`IDIOMA = '${id}'`); const l = js(`textoCSV(casosEn('${HOY}').slice(0, 2))`).split('\r\n'); js(`IDIOMA = 'es'`); return l; };
   const es = encabezado('es'), en = encabezado('en');
   igual([es.length, es[0].split(';').length, es[1].split('";"').length > 5], [3, 13, true], 'español');
-  igual(en[0].split(',').length, 13, 'inglés'); igual(encabezado('pt')[0], es[0], 'portugués');
+  const pt = encabezado('pt');
+  igual([en[0].split(',').length, en[0].includes('claim_id'), en.join().includes('Exonerado')], [13, true, false], 'inglés');
+  igual([pt[0].split(';').length, pt[0].includes('protocolo'), pt.join().includes('Exonerado')], [13, true, false], 'portugués');
 });
 prueba('index.html y abrir_local.html muestran la misma página', () => {
   const cuerpo = archivo => { const h = fs.readFileSync(path.join(__dirname, archivo), 'utf8').replace(/\r\n/g, '\n').replace(/\?v=\d+/g, '');

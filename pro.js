@@ -181,12 +181,17 @@ let DESCARGAS = null;
   if (b) b.hidden = !DESCARGAS;
 })();
 // Excel separa las columnas según la región del computador: punto y coma en español y portugués, coma en inglés
+const ENCABEZADO_CSV = {
+  es: ['radicado', 'titular', 'analista', 'comercio', 'ciudad', 'canal', 'monto_cop', 'radicado_el', 'estado', 'proximo_plazo', 'dias_habiles', 'evidencia', 'prioridad'],
+  en: ['claim_id', 'account_holder', 'analyst', 'merchant', 'city', 'channel', 'amount_cop', 'filed_on', 'status', 'next_deadline', 'business_days', 'evidence', 'priority'],
+  pt: ['protocolo', 'titular', 'analista', 'lojista', 'cidade', 'canal', 'valor_cop', 'registrado_em', 'status', 'proximo_prazo', 'dias_uteis', 'evidencia', 'prioridade']
+};
 function textoCSV(filas) {
   const sep = IDIOMA === 'en' ? ',' : ';';
   const campo = v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`;
-  const encabezado = ['radicado', 'titular', 'analista', 'comercio', 'ciudad', 'canal', 'monto_cop', 'radicado_el', 'estado', 'proximo_plazo', 'dias_habiles', 'evidencia', 'prioridad'];
-  const lineas = filas.map(c => [c.radicado, c.titular, c.analista, c.comercio, c.ciudad, c.canal, c.monto, c.fechaRadicacion, c.est.texto,
-    c.proximo ? c.proximo.nombre : '', c.proximo && c.proximo.dias !== null ? c.proximo.dias : '', c.evid.puntaje, c.prioridad].map(campo).join(sep));
+  const encabezado = ENCABEZADO_CSV[IDIOMA];
+  const lineas = filas.map(c => [c.radicado, c.titular, c.analista, c.comercio, c.ciudad, tr(c.canal), c.monto, c.fechaRadicacion, tr(c.est.texto),
+    c.proximo ? tr(c.proximo.nombre) : '', c.proximo && c.proximo.dias !== null ? c.proximo.dias : '', c.evid.puntaje, c.prioridad].map(campo).join(sep));
   return '\ufeff' + [encabezado.join(sep), ...lineas].join('\r\n');
 }
 async function exportarCSV() {
