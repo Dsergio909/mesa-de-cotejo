@@ -90,7 +90,7 @@ Gemini leyó todo el código y propuso 8 problemas, 3 errores y 3 ideas. Claude 
 | 25 | Ideas: contener una red con un clic y expediente descargable | Acepto | «Contener la red» escala y pide validación a todos sus casos con una confirmación; «Descargar expediente (JSON)» con su huella SHA-256. La idea de provisiones NIIF 9 se adaptó a «pérdida esperada» con supuestos visibles, porque clasificar reclamos de fraude en etapas NIIF 9 sería afirmar algo contable que la demo no puede respaldar. |
 
 ## Ronda 26: pruebas automáticas
-- **Pregunta:** ¿Cómo sabe un entrevistador técnico que los plazos legales están bien, sin creerme?
+- **Pregunta:** ¿Cómo sabe alguien técnico que los plazos legales están bien, sin creerme?
 - **Respuesta:** las verificaciones existían, pero sueltas, en comandos que nadie más podía repetir.
 - **Solución:** `pruebas.js`, sin dependencias: `node pruebas.js`. 21 pruebas: los 18 festivos de 2026, Reyes 2027, los plazos de 10/15/20 días con el festivo del 8 dic, que sumar y restar días hábiles son inversos todo el año, datos deterministas, los estados del 22 dic, silencio irreversible, suspensión tardía, prórroga válida e inválida, reanudación, rango del puntaje y toma de cuenta, el pronóstico «si nadie actúa», las dos redes y su crecimiento a 10, las plantillas de idioma, formatos en inglés, portugués completo y marcadores intactos.
 - **Verificación:** 21 de 21 en verde.
@@ -109,7 +109,7 @@ Gemini leyó todo el código y propuso 8 problemas, 3 errores y 3 ideas. Claude 
 ## Ronda 29: segunda crítica de Gemini (ingeniero sénior y experto WCAG)
 | # | Punto de Gemini | Decisión de Claude | Qué se hizo |
 |---|---|---|---|
-| 1 | Todo es global; faltan módulos ES | **Rechazo** (por ahora) | Reescribir a módulos a días de la entrevista arriesga romper lo que funciona. Se documentó la arquitectura (orden de carga y dependencias) en el README y se propone como siguiente paso. |
+| 1 | Todo es global; faltan módulos ES | **Rechazo** (por ahora) | Reescribir a módulos ahora arriesga romper lo que funciona. Se documentó la arquitectura (orden de carga y dependencias) en el README y se propone como siguiente paso. |
 | 2 | Comprobaciones `typeof` esconden dependencias | Acepto | Se quitaron: el orden de carga garantiza que existen. |
 | 3 | Listas de meses repetidas | Acepto | Una sola lista (`MESES_CORTOS` en calendario.js). |
 | 4 | Nombres de una letra (`b`, `ob`, `t`) | Acepto en parte | `b` → `base` y `ob` → `obligacion`; `t` se queda porque es un campo público que usan varios archivos y las pruebas. |

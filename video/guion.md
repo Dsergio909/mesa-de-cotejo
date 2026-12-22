@@ -4,7 +4,7 @@ Video: `como_funciona_mesa_cotejo.mp4` · 2:03 (123.2 s) · 1920×1080 · 30 fps
 
 Uso interno: es para entender el programa, no para publicar. Todos los datos que se ven son ficticios.
 
-Voz (versión `como_funciona_mesa_cotejo_voz_latina.mp4`, 1:50): Chatterbox Multilingual con el ajuste latino es-mx-latam (MIT), la voz que Sergio eligió para sus videos. Se generaron 3 tomas por frase (7 en las dudosas) en la tarjeta gráfica y Whisper small, en el procesador, eligió la más fiel. Los números se escribieron como suenan («dos mil quinientos setenta y tres») y la tarjeta final dice «Demostración para entrevista». La versión anterior (2:03, voz Microsoft Laura con acento de España) se envió a la papelera el 24-oct por pedido de Sergio.
+Voz (versión `como_funciona_mesa_cotejo_voz_latina.mp4`, 1:50): Chatterbox Multilingual con el ajuste latino es-mx-latam (MIT), la voz que Sergio eligió para sus videos. Se generaron 3 tomas por frase (7 en las dudosas) en la tarjeta gráfica y Whisper small, en el procesador, eligió la más fiel. Los números se escribieron como suenan («dos mil quinientos setenta y tres»). La versión anterior (2:03, voz Microsoft Laura con acento de España) se envió a la papelera el 24-oct por pedido de Sergio.
 
 ## Guion con tiempos
 
@@ -35,7 +35,7 @@ Voz (versión `como_funciona_mesa_cotejo_voz_latina.mp4`, 1:50): Chatterbox Mult
 | 1:47.0 | 1:47.1 | 8 · Cómo usarla | Buscar o preguntar (Ctrl+K) | Con Ctrl+K buscas un caso o le preguntas a la inteligencia artificial. *(la voz dice: «Con control más K, buscas un caso o le preguntas a la inteligencia artificial.»)* |
 | 1:52.1 | 1:52.2 | 8 · Cómo usarla | La mesa en inglés | También funciona en inglés y en portugués. |
 | 1:54.7 | 1:54.8 | 8 · Cómo usarla | Etiqueta «Datos ficticios» | Y recuerda: todos los datos son ficticios. |
-| 1:58.1 | 1:58.5 | — | Tarjeta de cierre | Datos ficticios. Demo para entrevista. *(solo voz; la tarjeta muestra el texto)* |
+| 1:58.1 | 1:58.5 | — | Tarjeta de cierre | Datos ficticios. *(solo voz; la tarjeta muestra el texto)* |
 
 ## Cambios del 24-oct-2026
 

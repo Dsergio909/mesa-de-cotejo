@@ -62,7 +62,7 @@ const pagina = cuerpo => `<!doctype html><html lang="es"><head><meta charset="ut
 
 function htmlTramo(t) {
   if (t.tipo === 'titulo') return pagina(`<div class="tarjeta"><span class="sello"></span><h1 class="t1">Mesa de Cotejo: cómo funciona</h1><span class="linea"></span><p class="t2">Te explico el programa paso a paso, en dos minutos</p></div>`);
-  if (t.tipo === 'cierre') return pagina(`<div class="tarjeta"><span class="sello"></span><h1 class="t1">Datos ficticios · demo para entrevista</h1><span class="linea"></span><p class="t2">Mesa de Cotejo</p></div>`);
+  if (t.tipo === 'cierre') return pagina(`<div class="tarjeta"><span class="sello"></span><h1 class="t1">Datos ficticios</h1><span class="linea"></span><p class="t2">Mesa de Cotejo</p></div>`);
   const img = url(path.join(BASE, 'capturas' + SUF, `${t.img}.png`));
   return pagina(`
     <div class="cab"><span class="marca"><span class="sello"></span>Mesa de Cotejo · cómo funciona</span><span class="paso"><b>Paso ${t.paso} de ${TOTAL_PASOS} ·</b>${esc(t.escena)}</span></div>

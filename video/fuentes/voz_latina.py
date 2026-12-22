@@ -19,7 +19,7 @@ COMO_SUENA = {
     "s03": "Si no responde en quince días hábiles, el reclamo queda resuelto a favor de la persona, y la entidad se expone a una sanción.",
     "s06": "El aviso, si nadie actúa, calcula cuántos reclamos, y por cuánta plata, quedarían resueltos a favor de las personas si nadie hace nada.",
     "s15": "No hay botón de rechazar, porque eso solo lo puede decidir un juez.",
-    "s25": "Datos ficticios. Demostración para entrevista.",
+    "s25": "Datos ficticios.",
     "s22": "Con control más ka, buscas un caso o le preguntas a la inteligencia artificial.",
 }
 guion = json.load(open(os.path.join(BASE, "guion.json"), encoding="utf-8"))
