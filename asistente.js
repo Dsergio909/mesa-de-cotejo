@@ -83,9 +83,9 @@ function herramientas(registrarPaso) {
         return lista.map(filaCorta); } },
     { name: 'obtener_caso', description: 'Devuelve el expediente de un caso: plazos ya calculados, obligaciones, evidencia, discrepancias del cotejo y decisiones. Recibe el radicado (SUP-2026-…) o el nombre del titular.',
       inputSchema: { type: 'object', properties: { radicado_o_nombre: { type: 'string' } }, required: ['radicado_o_nombre'] },
-      execute: (i) => { const q = String((i || {}).radicado_o_nombre || '').trim().toLowerCase();
+      execute: (i) => { const q = paraBuscar((i || {}).radicado_o_nombre || '');
         if (q.length < 3) throw new Error('Escribe el radicado completo o al menos 3 letras del nombre.');
-        const c = CASOS.find(x => x.radicado.toLowerCase() === q) || CASOS.find(x => x.titular.toLowerCase().includes(q) || x.radicado.toLowerCase().endsWith(q));
+        const c = CASOS.find(x => paraBuscar(x.radicado) === q) || CASOS.find(x => paraBuscar(x.titular).includes(q) || paraBuscar(x.radicado).endsWith(q));
         if (!c) throw new Error('No existe un caso con ese radicado o nombre en la fecha simulada.');
         paso(`Abrió el expediente ${c.radicado}`); return fichaCaso(c); } },
     { name: 'calcular_fecha_habil', description: 'Calendario legal de Colombia (festivos por ley Emiliani). Devuelve la fecha del n-ésimo día hábil después de una fecha (el día inicial no cuenta). Úsalo para CUALQUIER fecha límite: no la calcules de memoria.',
@@ -197,13 +197,13 @@ function cerrarPaleta() {
   $('paleta').hidden = true; $('velo-paleta').hidden = true;
 }
 function resultadosPaleta(q) {
-  const t = q.toLowerCase().trim();
+  const t = paraBuscar(q);
   const res = [];
   if (t && IA) res.push({ tipo: 'ia', texto: `Preguntar a la IA: «${q.trim()}»`, hacer: () => preguntarDesdePaleta(q.trim()) });
-  CASOS.filter(c => !t || c.radicado.toLowerCase().includes(t) || c.titular.toLowerCase().includes(t))
+  CASOS.filter(c => !t || paraBuscar(c.radicado).includes(t) || paraBuscar(c.titular).includes(t))
     .sort((a, b) => b.prioridad - a.prioridad).slice(0, t ? 6 : 4)
     .forEach(c => res.push({ tipo: 'caso', texto: `${c.titular} · ${c.radicado}`, sub: c.est.texto, hacer: () => { cerrarPaleta(); abrirDetalle(c.id); } }));
-  ACCIONES.filter(a => !t || a.texto.toLowerCase().includes(t)).forEach(a => res.push({ tipo: 'accion', texto: a.texto, hacer: () => { cerrarPaleta(); a.hacer(); } }));
+  ACCIONES.filter(a => !t || paraBuscar(tr(a.texto)).includes(t)).forEach(a => res.push({ tipo: 'accion', texto: a.texto, hacer: () => { cerrarPaleta(); a.hacer(); } }));
   if (!t && IA) res.unshift({ tipo: 'ia', texto: 'Preguntar a la IA: «¿Qué debo atender primero hoy?»', hacer: () => preguntarDesdePaleta('¿Qué debo atender primero hoy y por qué?') });
   return res;
 }

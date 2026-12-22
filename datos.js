@@ -5,6 +5,9 @@
 const VIGENCIA = '2026-11-19';
 const FECHA_DEFECTO = '2026-12-22';
 
+// Para buscar sin importar tildes ni mayúsculas: «angela» encuentra «Ángela»
+const paraBuscar = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
 function mulberry32(a) {
   return function () {
     let t = a += 0x6D2B79F5;
