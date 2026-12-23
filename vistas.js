@@ -302,10 +302,10 @@ function prepararFiltros() {
 }
 
 function renderizarBandeja() {
-  const q = $('filtro-buscar').value.toLowerCase().trim();
+  const q = paraBuscar($('filtro-buscar').value);
   const f = { estado: $('filtro-estado').value, banda: $('filtro-banda').value, comercio: $('filtro-comercio').value, canal: $('filtro-canal').value };
   const lista = CASOS.filter(c =>
-    (!q || c.radicado.toLowerCase().includes(q) || c.titular.toLowerCase().includes(q)) &&
+    (!q || paraBuscar(c.radicado).includes(q) || paraBuscar(c.titular).includes(q)) &&
     (f.estado === 'todos' || c.estado === f.estado) &&
     (f.banda === 'todas' || c.evid.banda === f.banda) &&
     (f.comercio === 'todos' || c.comercio === f.comercio) &&

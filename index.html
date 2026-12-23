@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=1797977655">
 
 <button type="button" class="saltar" id="btn-saltar">Saltar al contenido</button>
 <p class="oculto" id="anuncio-fecha" aria-live="polite"></p>
@@ -25,7 +25,7 @@
   </div>
   <button type="button" class="buscador" id="btn-paleta" aria-haspopup="dialog">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
-    <span class="buscador-texto">Buscar o preguntar</span><kbd>Ctrl K</kbd>
+    <span class="buscador-texto">Buscar caso o vista</span><kbd>Ctrl K</kbd>
   </button>
   <div class="barra-fecha">
     <label for="input-fecha" class="etq">Fecha simulada</label>
@@ -295,7 +295,7 @@
         <h2 class="tarjeta-titulo">Quién hace qué</h2>
         <ol class="capas" aria-label="Capas de la mesa">
           <li class="capa"><span class="etq">1 · Código determinista</span><strong>Calendario, plazos y puntaje</strong><span>Festivos de Colombia, días hábiles, reglas de evidencia. Siempre da el mismo resultado y se puede auditar.</span></li>
-          <li class="capa capa-ia"><span class="etq">2 · Asistente de IA</span><strong>Explica, resume y redacta</strong><span>Pide las fechas al calendario como herramienta. Cada consulta queda a la vista.</span></li>
+          <li class="capa capa-ia"><span class="etq">2 · Asistente de IA</span><strong>Explica, resume y redacta</strong><span>Pide las fechas al calendario como herramienta. Cada consulta queda a la vista. Solo funciona al abrir la mesa dentro de Claude.</span></li>
           <li class="capa capa-humano"><span class="etq">3 · Analista</span><strong>Decide y firma</strong><span>Aprueba, pide validación, escala o reanuda el cobro. Todo queda en el registro de auditoría.</span></li>
         </ol>
         <h2 class="tarjeta-titulo">Qué hace el código y qué haría la IA</h2>
@@ -440,10 +440,10 @@
 </aside>
 
 <div class="velo velo-alto" id="velo-paleta" hidden></div>
-<div class="paleta" id="paleta" role="dialog" aria-modal="true" aria-label="Buscar o preguntar" hidden>
+<div class="paleta" id="paleta" role="dialog" aria-modal="true" aria-label="Buscar caso o vista" hidden>
   <div class="paleta-campo">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
-    <input type="text" id="paleta-entrada" class="paleta-entrada" role="combobox" aria-expanded="true" aria-controls="paleta-lista" autocomplete="off" placeholder="Busca un caso, salta a una vista o pregunta a la IA">
+    <input type="text" id="paleta-entrada" class="paleta-entrada" role="combobox" aria-expanded="true" aria-controls="paleta-lista" autocomplete="off" placeholder="Busca un caso o salta a una vista">
     <kbd>Esc</kbd>
   </div>
   <ul class="paleta-lista" id="paleta-lista" role="listbox"></ul>
@@ -481,7 +481,7 @@
   <div class="dialogo-cuerpo dialogo-angosto">
     <h2 class="tarjeta-titulo" id="t-atajos">Atajos de teclado</h2>
     <dl class="atajos">
-      <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Buscar o preguntar</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd id="atajo-buscar">Buscar caso o vista</dd></div>
       <div><dt><kbd>1</kbd> a <kbd>6</kbd></dt><dd>Ir a cada sección</dd></div>
       <div><dt><kbd>Alt</kbd> <kbd>→</kbd> <kbd>←</kbd></dt><dd>Siguiente o anterior día hábil</dd></div>
       <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Siguiente o anterior caso con el panel abierto</dd></div>
@@ -510,17 +510,17 @@
 
 <div class="aviso-flotante" id="aviso-flotante" hidden><span id="aviso-texto"></span><button type="button" class="aviso-accion" id="aviso-accion" hidden>Deshacer</button></div>
 
-<script src="calendario.js"></script>
-<script src="datos.js"></script>
-<script src="idiomas.js"></script>
-<script src="idioma-en.js"></script>
-<script src="idioma-pt.js"></script>
-<script src="extras.js"></script>
-<script src="asistente.js"></script>
-<script src="vistas.js"></script>
-<script src="detalle.js"></script>
-<script src="pro.js"></script>
-<script src="integraciones.js"></script>
+<script src="calendario.js?v=1797977655"></script>
+<script src="datos.js?v=1797977655"></script>
+<script src="idiomas.js?v=1797977655"></script>
+<script src="idioma-en.js?v=1797977655"></script>
+<script src="idioma-pt.js?v=1797977655"></script>
+<script src="extras.js?v=1797977655"></script>
+<script src="asistente.js?v=1797977655"></script>
+<script src="vistas.js?v=1797977655"></script>
+<script src="detalle.js?v=1797977655"></script>
+<script src="pro.js?v=1797977655"></script>
+<script src="integraciones.js?v=1797977655"></script>
 
 </body>
 </html>
